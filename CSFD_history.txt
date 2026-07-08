@@ -1,6 +1,10 @@
 HISTORIE  ZMĚN  V  PLUGINU  CSFD (autor: skyjet)
 $$$A¯
 $$$B_
+Verze 19.10  -  08.07.2026
+$$$A¯
+- oprava po vypnutí pôvodného API na strane CSFD (thx MichalHecko)
+$$$B_
 Verze 18.00  -  19.09.2023
 $$$A¯
 - pridanie podpory pre WQHD skiny (thx durinov)
@@ -21,7 +25,7 @@ $$$B_
 Verze 17.10  -  24.03.2022
 $$$A¯
 - oprava spustenia pluginu cez voľbu "Vyhľadať v CSFD.cz"
-- oprava zobrazenia typu filmu/relácie 
+- oprava zobrazenia typu filmu/relácie
 $$$B_
 Verze 17.00  -  23.03.2022
 $$$A¯
@@ -63,7 +67,7 @@ $$$A¯
 - opravené prepínanie cz/sk jazyka pluginu
 - oprava titulkov vo videách
 - oprava pádu u predchádzjúceho/nasledujúceho videa
-- množstvo opráv na vylepšenie kompatibility s python 3.x 
+- množstvo opráv na vylepšenie kompatibility s python 3.x
 $$$B_
 Verze 15.00  -  05.01. 2022
 $$$A¯
@@ -418,7 +422,7 @@ $$$A¯
 - pokud je nainstalován IMDB plugin, tak se jeho volání nahradí CSFD pluginem (lze vypnout v nastavení pluginu CSFD)
   (pozn. nedochází přitom k žádné modifikaci IMDB pluginu - tzn. lze dělat bez problémů updaty)
 - upraven návrat z pluginu v případě, že je přímo načten detail vyhledaného pořadu (již se nevrací na vyhledaný seznam)
-- došlo k doplnění možnosti spuštění CSFD do prakticky všech obrazovek, kde se pracuje s EPG (včetně nahrazení volání MultiEPG) 
+- došlo k doplnění možnosti spuštění CSFD do prakticky všech obrazovek, kde se pracuje s EPG (včetně nahrazení volání MultiEPG)
   (lze vypnout pro každou obrazovku v nastavení pluginu CSFD) (pozn. nedochází přitom k žádné modifikaci enigmy - tzn. lze dělat bez problémů updaty)
 - BONUS: třídění v EPG a to i mimo plugin je nyní podle cz a sk abecedy (lze vypnout v nastavení pluginu)
 $$$B_
@@ -426,7 +430,7 @@ Verze 4.50  -  14.05. 2011
 $$$A¯
 - upraveno načítání herců a režie podle nové struktury stránek CSFD
 - pokud je více posterů (plakátů) k filmu, tak dochází k jejich automatické změně podle nastaveného intervalu (např. M*A*S*H)
-- je možné změnit vzhled obrazovky v souboru CSFD_Skins.py 
+- je možné změnit vzhled obrazovky v souboru CSFD_Skins.py
 - oprava chyby při detekci rozlišení
 - oprava chyby při detekci nainstalovaného twisted-web pluginu
 $$$B_
@@ -450,7 +454,7 @@ $$$A¯
 - přidána možnost načítat fanoušky pořadu
 - některé položky lze vyvolat přes hotkeys (jsou uvedeny i v MENU)
 - komentáře lze třídit stejně jako na CSFD
-- další spousta vylepšení a oprav 
+- další spousta vylepšení a oprav
 $$$B_
 Verze 3.10  -  13.02. 2011
 $$$A¯
@@ -485,7 +489,7 @@ $$$A¯
     - zda načítat detail při plné shodě právě pro jeden pořad
     - chování tlačítka INFO (rovnou načíst aktuální pořad, výběr z EPG akt. kanálu, výběr ze všech kanálů)
     - zda logovat
-    - zda načítat poster (obrázek k pořadu) 
+    - zda načítat poster (obrázek k pořadu)
     - změna rozlišení (automaticky, 720, 1024, 1280)
     - zda zadávat znaky přes virtuální klávesnici nebo opakovaným stiskem klávesy
     - zda při zadávání znaků nabízet poslední hledaný pořad
@@ -516,9 +520,9 @@ Verze 1.50  -  12.11. 2010
 $$$A¯
 - možnost zadat název pořadu a vyhledat ho na CSFD
 - upraveno zobrazování na OLED panelu
-- přidána vlastní logika pro setřídění výsledku hledání (na CSFD není vždy nejpravděpodobnější výsledek na prvním místě) 
+- přidána vlastní logika pro setřídění výsledku hledání (na CSFD není vždy nejpravděpodobnější výsledek na prvním místě)
 - možnost měnit setřídění vyhledaných pořadů pomocí kláves 1 a 3 (rotuje třídění podle vhodnosti názvu, CZ/SK abecedy a podle výsledku na CSFD)
-- odstranění duplicit ve výsledku hledání (pokud se shoduje název filmu i url) 
+- odstranění duplicit ve výsledku hledání (pokud se shoduje název filmu i url)
 - lokalizace do SK
 - spousta dalších drobných úprav a vylepšení
 $$$B_
