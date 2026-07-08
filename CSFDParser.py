@@ -54,7 +54,7 @@ class MovieType():
 		13: _('TV pořad'), # example: MythBusters
 		14: _('Video kompilace')
 	}
-	
+
 	# used for reverse mapping
 	movie_type_map2 = {
 		0: "", # used also for type 1 - to not show type in text form
@@ -74,36 +74,36 @@ class MovieType():
 		14: "video kompilace"
 	}
 	movie_type_map_rev = {}
-	
+
 	def __init__(self):
 		# build reverse map
 		for movie_type in self.movie_type_map2:
 			self.movie_type_map_rev[ Uni8( self.movie_type_map2[movie_type] ) ] = movie_type
-	
+
 	def idToStr(self, type_id ):
 		try:
 			return self.movie_type_map[type_id]
 		except:
 			return ""
-	
+
 	def strToId(self, type_str ):
 		return self.movie_type_map_rev[type_str] if type_str in self.movie_type_map_rev else 0
 
 	def strToStr(self, type_str ):
 		return self.idToStr( self.strToId( type_str ) )
-	
+
 	def isEpisode(self, movie_type ):
 		return movie_type == self.EPISODE
 
 	def isSeriesOrShow(self, movie_type ):
 		return movie_type in (self.SERIAL, self.SERIAL_WITH_EPISODES, self.SHOW, self.SHOW_WITH_EPISODES)
-	
+
 	def isLowPriority(self, movie_type ):
 		return movie_type not in ( self.UNUSED, self.VIDEO_MOVIE, self.TV_MOVIE, self.SERIAL, self.SHOW, self.SERIAL_WITH_EPISODES, self.SHOW_WITH_EPISODES )
 
 	def hasEpisodes(self, movie_type ):
 		return movie_type in ( self.SERIAL_WITH_EPISODES, self.SHOW_WITH_EPISODES )
-	
+
 movieType = MovieType()
 
 
@@ -113,13 +113,13 @@ def channel_name_normalise( name ):
 	name = name.replace("television", "tv")
 	name = name.replace("(bonus)", "").strip()
 	name = name.replace("eins", "1")
-	
+
 	if name.endswith(" hd"):
 		name = name[:name.rfind(" hd")]
 
 	if name.endswith(" tv"):
 		name = name[:name.rfind(" tv")]
-	
+
 	if name.startswith("tv "):
 		name = name[3:]
 
@@ -179,7 +179,7 @@ def NameMovieCorrections(name_s, corr1_enable=True):
 	def corr1(name1):
 		if corr1_enable == False:
 			return name1
-		
+
 		pos = name1.rfind(' (')
 		if pos > 0 and name1[-1:] == ')':
 			name1 = name1[0:pos].strip()
@@ -264,11 +264,11 @@ def NameMovieCorrections(name_s, corr1_enable=True):
 	name_s = corr2d(name_s)
 	name_s = corr3(name_s)
 	name_s = corr4(name_s).replace('  ', ' ')
-	
+
 	# correct wrong roman numbers (1 or i at the end)
 	if len(name_s) > 2 and (name_s[-1] == '1' or name_s[-1] == 'i') and name_s[-2] in ('I', 'V', 'X'):
 		name_s = name_s[:-1] + 'I'
-	
+
 	return name_s.strip()
 
 
@@ -303,7 +303,7 @@ class CSFDConstParser():
 		self.parserRomanNumerals = re.compile('\\b(?!LLC)(?=[MDCLXVI]+\\b)M{0,4}(CM|CD|D?C{0,3})(XC|XL|L?X{0,3})(IX|IV|V?I{0,3})\\b', re.DOTALL)
 		self.parserPositionCode1 = re.compile( '\(S[0-9]+E[0-9]+\)', re.DOTALL )
 		self.parserPositionCode2 = re.compile( '\(S[0-9]+E[0-9]+[/-][0-9]+\)', re.DOTALL )
-		
+
 		self.parserNameEpisode = re.compile( ' \([0-9]+[-/]?[0-9]?\)$', re.DOTALL )
 		self.parserNameSerie = re.compile( ' [IVX]{1,5}\.?$', re.DOTALL )
 
@@ -319,7 +319,7 @@ class CSFDConstParser():
 
 		self.parserEpisode1 = re.compile('\(([0-9]?[0-9]?[0-9])' )
 		self.parserEpisode2 = re.compile('([0-9]?[0-9]?[0-9])/' )
-						
+
 		LogCSFD.WriteToFile('[CSFD] CSFDConstParser - init - konec\n')
 
 	def parserGetRomanNumbers(self, name):
@@ -352,7 +352,7 @@ class CSFDConstParser():
 			results = self.parserYear3.findall(name)
 		else:
 			return searchresults
-		
+
 		if results is not None:
 			if delim == '':
 				for value in results:
@@ -368,16 +368,16 @@ class CSFDConstParser():
 
 	def delHTMLtags(self, string):
 		return self.parserhtmltags.sub('', string)
-	
+
 	def parserGetPositionCode(self, name ):
 		results = self.parserPositionCode1.findall(name)
-		
+
 		if results is not None and len(results) == 1:
 			pc = results[0][1:-1].split('E')
 			return int(pc[0][1:]), int(pc[1])
 
 		results = self.parserPositionCode2.findall(name)
-		
+
 		if results is not None and len(results) == 1:
 			pc = results[0][1:-1].split('E')
 			return int(pc[0][1:]), int(pc[1].split('/')[0].split('-')[0])
@@ -389,7 +389,7 @@ class CSFDConstParser():
 			results = self.parserEpgEpisode2.findall(name)
 		else:
 			results = self.parserEpgEpisode.findall(name)
-		
+
 		if results is not None and len(results) == 1:
 			return int(results[0])
 
@@ -397,7 +397,7 @@ class CSFDConstParser():
 
 	def parserGetEpgSerie(self, name ):
 		results = self.parserEpgSerie.findall(name)
-		
+
 		if results is not None and len(results) == 1:
 			return int(results[0][2:-1])
 
@@ -405,7 +405,7 @@ class CSFDConstParser():
 
 	def parserGetNameSerie(self, name ):
 		results = self.parserNameSerie.findall(name)
-		
+
 		if results is not None and len(results) == 1:
 			return self.rimskeArabske(results[0][1:]), name[:-len(results[0])]
 
@@ -440,16 +440,16 @@ class CSFDConstParser():
 		arabska_na_konci = arabska_na_konci[0] if arabska_na_konci else ""
 		kompletnazev = upravovanytext.replace(serialy, '').replace(" "+casti, ' ').replace(" "+rimska_na_konci, ' ').replace(" "+arabska_na_konci, ' ').strip()
 		rimska_na_konci = rimska_na_konci.replace(".","")
-		
+
 		seria_num = None
 		epizoda_num = None
-		
+
 		if serialy:
 			LogCSFD.WriteToFile('[CSFD] rozlozeniNazvu - serialy: "%s"\n' % serialy )
 			serie = self.parserRomanSerie.findall(serialy)
 			if serie:
 				seria_num = self.rimskeArabske(serie[0])
-				
+
 			epizoda = self.parserEpisode1.findall( serialy )[0]
 			epizoda_num = int(epizoda)
 		elif casti:
@@ -459,7 +459,7 @@ class CSFDConstParser():
 		elif rimska_na_konci:
 			LogCSFD.WriteToFile('[CSFD] rozlozeniNazvu - rimska_na_konci: "%s"\n' % rimska_na_konci )
 			seria_num = self.rimskeArabske(rimska_na_konci)
-	
+
 		return kompletnazev, seria_num, epizoda_num
 
 ParserConstCSFD = CSFDConstParser()
@@ -473,10 +473,10 @@ class CSFDParser():
 	def parserMoviesFound(self):
 		LogCSFD.WriteToFile('[CSFD] parserMoviesFound - zacatek\n')
 		res = False
-		
+
 		if len(self.json_data["films"]) > 0:
 			res = True
-		
+
 		LogCSFD.WriteToFile('[CSFD] parserMoviesFound - False - konec\n')
 		return res
 
@@ -484,7 +484,7 @@ class CSFDParser():
 		LogCSFD.WriteToFile('[CSFD] parserListOfSeriesYears - zacatek\n')
 
 		searchresults = []
-				
+
 		try:
 			for movie in csfdClient.get_movie_episodes( movie_id, 0, 0 )["seasons"]:
 				if movie["year"] is not None:
@@ -498,9 +498,9 @@ class CSFDParser():
 
 	def parserListOfMovies(self, low_priority=True):
 		LogCSFD.WriteToFile('[CSFD] parserListOfMovies - zacatek\n')
-		
+
 		searchresults = []
-		
+
 		for movie in self.json_data["films"]:
 			movie_info = {
 				'id': movie['id'],
@@ -509,16 +509,16 @@ class CSFDParser():
 				'rating_category': CheckValidValue(movie["rating_category"], "0"),
 				'type': movieType.strToId( movie['type'] )
 			}
-			
+
 			if low_priority == False and movieType.isLowPriority( movie_info['type'] ):
 				continue
-			
+
 			if movieType.hasEpisodes( movie_info['type'] ):
 				movie_info['series_years'] = self.parserListOfSeriesYears( movie['id'] )
-				
+
 #			searchresults.append( ( '#movie#%d' % movie["id" ], movie["name"], year, 'c' + movie["rating_category"], movie_info ) )
 			searchresults.append( movie_info )
-			
+
 			if movie.get("search_name") is not None and movie["search_name"] != movie["name"]:
 				movie_info2 = movie_info.copy()
 				movie_info2['name'] = movie["search_name"]
@@ -531,13 +531,13 @@ class CSFDParser():
 	def parserListOfRelatedMovies(self):
 		LogCSFD.WriteToFile('[CSFD] parserListOfRelatedMovies - zacatek\n')
 		searchresults = []
-		
+
 		try:
 			if "related" not in self.json_data:
 				self.json_data["related"] = csfdClient.get_movie_related( self.json_data["info"]["id"], 0, 50 )["related"]
 
 			movie_info = self.json_data["related"]
-			
+
 			for movie in movie_info:
 				movie_info = {
 					'id': movie['id'],
@@ -558,13 +558,13 @@ class CSFDParser():
 	def parserListOfSimilarMovies(self):
 		LogCSFD.WriteToFile('[CSFD] parserListOfSimilarMovies - zacatek\n')
 		searchresults = []
-		
+
 		try:
 			if "similar" not in self.json_data:
 				self.json_data["similar"] = csfdClient.get_movie_similar( self.json_data["info"]["id"], 0, 50 )["similar"]
 
 			movie_info = self.json_data["similar"]
-			
+
 			for movie in movie_info:
 				movie_info = {
 					'id': movie['id'],
@@ -587,18 +587,18 @@ class CSFDParser():
 
 		searchresults = []
 		type_id = self.json_data["info"]["type_id"]
-		
+
 		if type_id in (movieType.SERIAL_WITH_EPISODES, movieType.SHOW_WITH_EPISODES, movieType.EPISODE) and self.json_data["info"]["has_no_seasons"] == False:
 			if "seasons" not in self.json_data:
 				self.json_data["seasons"] = csfdClient.get_movie_episodes( self.json_data["info"]["id"], 0, 0 )["seasons"]
-				
+
 			for movie in self.json_data["seasons"]:
 				position_code = movie['episodes'][0]['position_code']
 				if 'S' in position_code:
 					position_code = position_code.split('E')[0]
 				else:
 					position_code = 'S01'
-					
+
 				movie_info = {
 					'id': movie['id'],
 					'name': movie['name'],
@@ -616,9 +616,9 @@ class CSFDParser():
 
 	def parserListOfEpisodes(self):
 		LogCSFD.WriteToFile('[CSFD] parserListOfEpisodes - zacatek\n')
-		
+
 		searchresults = []
-		
+
 		type_id = self.json_data["info"]["type_id"]
 		if type_id in (movieType.SERIAL_WITH_EPISODES, movieType.SHOW_WITH_EPISODES, movieType.SERIE):
 			if "seasons" not in self.json_data:
@@ -645,7 +645,7 @@ class CSFDParser():
 		LogCSFD.WriteToFile('[CSFD] parserRatingStars - zacatek\n')
 		try:
 			ratingstars = self.json_data["info"]["rating_average"]
-			
+
 			if ratingstars == None:
 				ratingstars = -1
 		except:
@@ -656,18 +656,18 @@ class CSFDParser():
 
 	def parserMovieTitleInclYear(self):
 		LogCSFD.WriteToFile('[CSFD] parserMovieTitleInclYear - zacatek\n')
-		
+
 		try:
 			movie_info = self.json_data["info"]
-			
+
 			titelblock = movie_info["name"]
 			year = movie_info.get("year")
-			
+
 			if year != None:
 				titelblock += ' (%d)' % year
 		except:
 			LogCSFD.WriteToFile('[CSFD] parserMovieTitleInclYear - failed\n')
-			titelblock = '' 
+			titelblock = ''
 
 		LogCSFD.WriteToFile('[CSFD] parserMovieTitleInclYear - konec\n')
 		return titelblock
@@ -676,22 +676,22 @@ class CSFDParser():
 		LogCSFD.WriteToFile('[CSFD] parserMovieTitle - zacatek\n')
 		try:
 			movie_info = self.json_data["info"]
-			
+
 			if "root_name" in movie_info:
 				jmenoblock = movie_info["root_name"] + ' - ' + movie_info["name"]
 			else:
 				jmenoblock = movie_info["name"]
-			
-			
+
+
 		except:
 			LogCSFD.WriteToFile('[CSFD] parserMovieTitle - failed\n')
-			jmenoblock = '' 
+			jmenoblock = ''
 		LogCSFD.WriteToFile('[CSFD] parserMovieTitle - konec\n')
 		return jmenoblock
 
 	def parserSeriesNameInEpisode(self):
 		LogCSFD.WriteToFile('[CSFD] parserSeriesNameInEpisode - zacatek\n')
-		
+
 		movie_info = self.json_data["info"]
 		name = movie_info.get("root_name", "")
 
@@ -700,21 +700,21 @@ class CSFDParser():
 
 	def parserTypeOfMovie(self):
 		LogCSFD.WriteToFile('[CSFD] parserTypeOfMovie - zacatek\n')
-		
+
 		movie_info = self.json_data["info"]
-		
-		try:	
+
+		try:
 			typeMovie = movie_info["type"]
 			typeMovie = movieType.strToStr(typeMovie)
 		except:
 			LogCSFD.WriteToFile('[CSFD] parserTypeOfMovie - Failed\n')
 			typeMovie = ''
 
-		try:	
+		try:
 			typeMovie += ' ' + movie_info["position_code"]
 		except:
 			pass
-		
+
 		LogCSFD.WriteToFile('[CSFD] parserTypeOfMovie - konec\n')
 		return typeMovie
 
@@ -727,49 +727,49 @@ class CSFDParser():
 	def parserOrigMovieTitle(self, json_data = None):
 		LogCSFD.WriteToFile('[CSFD] parserOrigMovieTitle - zacatek\n')
 		origname = None
-		
+
 		if json_data == None:
 			json_data = self.json_data
-			
+
 		try:
 			movie_info = json_data["info"]
 			origname = movie_info.get("name_orig", "")
 		except:
 			LogCSFD.WriteToFile('[CSFD] parserOrigMovieTitle - Failed\n')
 			origname = ''
-		
+
 		LogCSFD.WriteToFile('[CSFD] parserOrigMovieTitle - konec\n')
 		return origname
 
 	def getUrlByImageResolution(self, url, image_resolution='' ):
 		qidx = url.rfind('?')
-			
+
 		if qidx != -1:
 			url = url[:qidx]
-		
+
 		if image_resolution != '':
 			url += '?' + image_resolution
-			
+
 		return url
 
-		
+
 	def parserMainPosterUrl(self, image_resolution=''):
 		LogCSFD.WriteToFile('[CSFD] parserMainPosterUrl - zacatek\n')
 
 		try:
 			url = self.json_data["info"]["poster_url"]
-			
+
 			if url == None and "parent_info" in self.json_data:
 				url = self.json_data["parent_info"]["poster_url"]
 
 				if url == None and "root_info" in self.json_data:
 					url = self.json_data["root_info"]["poster_url"]
-			
+
 			url = self.getUrlByImageResolution( url, image_resolution )
 		except:
 			LogCSFD.WriteToFile('[CSFD] parserMainPosterUrl - failed\n')
 			url = None
-		
+
 		LogCSFD.WriteToFile('[CSFD] parserMainPosterUrl - konec\n')
 		return url
 
@@ -812,7 +812,7 @@ class CSFDParser():
 
 	def parserOrigin(self):
 		LogCSFD.WriteToFile('[CSFD] parserOrigin - zacatek\n')
-		
+
 		try:
 			movie_info = self.json_data["info"]
 			origin = ', '.join( x for x in movie_info["origin"] )
@@ -825,7 +825,7 @@ class CSFDParser():
 
 	def parserMovieYear(self):
 		LogCSFD.WriteToFile('[CSFD] parserMovieYear - zacatek\n')
-		
+
 		try:
 			movie_info = self.json_data["info"]
 			year = str( movie_info["year"] )
@@ -839,7 +839,7 @@ class CSFDParser():
 	def parserMovieDuration(self):
 		LogCSFD.WriteToFile('[CSFD] parserMovieDuration - zacatek\n')
 		delka = None
-		
+
 		try:
 			movie_info = self.json_data["info"]
 			delka = movie_info["length"] + ' min.'
@@ -872,13 +872,13 @@ class CSFDParser():
 		except:
 			LogCSFD.WriteToFile('[CSFD] parserCSFDRankings - failed\n')
 			Zebrickytext = ''
-		
+
 		LogCSFD.WriteToFile('[CSFD] parserCSFDRankings - konec\n')
 		return Zebrickytext
 
 	def parserWherePlaying(self):
 		LogCSFD.WriteToFile('[CSFD] parserWherePlaying - zacatek\n')
-		
+
 		try:
 			movie_info = self.json_data["info"]
 			text = ''
@@ -902,14 +902,14 @@ class CSFDParser():
 	# 'scenographies', 'masks', 'costumes', 'actors', 'performer'
 	def parserGetCreatorList(self, creator_type):
 		LogCSFD.WriteToFile('[CSFD] parserGetCreatorList[%s] - zacatek\n' % creator_type )
-		
+
 		try:
 			movie_info = self.json_data["creators"]
 			text = CreateNameSurnameList( movie_info[creator_type] )
 		except:
 			LogCSFD.WriteToFile('[CSFD] parserGetCreatorList[%s] - failed\n' % creator_type )
 			text = ''
-		
+
 		LogCSFD.WriteToFile('[CSFD] parserGetCreatorList[%s] - konec\n' % creator_type )
 		return text
 
@@ -918,17 +918,17 @@ class CSFDParser():
 
 		try:
 			movie_info = self.json_data["info"]
-			Obsahtext = ParserConstCSFD.delHTMLtags(movie_info["plot"]["text"] + '\n(' + movie_info["plot"]["source_name"] + ')' )
+			Obsahtext = ParserConstCSFD.delHTMLtags(movie_info["plot"]["text"]) # + '\n(' + movie_info["plot"]["source_name"] + ')' )
 		except:
 			try:
 				# we try to get plot from season (if available)
 				movie_info = self.json_data["parent_info"]
-				Obsahtext = ParserConstCSFD.delHTMLtags(movie_info["plot"]["text"] + '\n(' + movie_info["plot"]["source_name"] + ')' )
+				Obsahtext = ParserConstCSFD.delHTMLtags(movie_info["plot"]["text"]) # + '\n(' + movie_info["plot"]["source_name"] + ')' )
 			except:
 				try:
 					# we try to get plot from serie (if available)
 					movie_info = self.json_data["root_info"]
-					Obsahtext = ParserConstCSFD.delHTMLtags(movie_info["plot"]["text"] + '\n(' + movie_info["plot"]["source_name"] + ')' )
+					Obsahtext = ParserConstCSFD.delHTMLtags(movie_info["plot"]["text"]) # + '\n(' + movie_info["plot"]["source_name"] + ')' )
 				except:
 					LogCSFD.WriteToFile('[CSFD] parserContent - failed\n')
 					Obsahtext = ''
@@ -951,7 +951,7 @@ class CSFDParser():
 	def parserUserComments(self, data ):
 		LogCSFD.WriteToFile('[CSFD] parserUserComments - zacatek\n')
 		searchresults = []
-		
+
 		for comment in data["comments"]:
 			comment_text = ParserConstCSFD.delHTMLtags( comment["text"] )
 			if comment["rating"] == None:
@@ -960,7 +960,7 @@ class CSFDParser():
 				rating_stars = "odpad!"
 			else:
 				rating_stars = "* " * int(int(comment["rating"]) / 20)
-			
+
 			# convert 2022-01-04 21:55 -> 04.01.2022 21:55
 			comment_date = comment["inserted_datetime"][:-15]
 			comment_date = comment_date[8:10] + '.' + comment_date[5:7] + '.' + comment_date[0:4] + '  ' + comment_date[11:]
@@ -980,7 +980,7 @@ class CSFDParser():
 
 	def parserUserExtReviews(self):
 		LogCSFD.WriteToFile('[CSFD] parserUserExtReviews - zacatek\n')
-		
+
 		# rating_stars = '*' - '*****' alebo odpad
 		# searchresults.append( (nick, rating_stars, text) )
 		searchresults = None
@@ -1013,10 +1013,10 @@ class CSFDParser():
 
 		searchresults = None
 		movie_info = data["trivia"]
-		
+
 		if len( movie_info ) > 0:
 			searchresults = []
-				
+
 			for trivia in movie_info:
 				try:
 					searchresults.append( ( ParserConstCSFD.delHTMLtags( trivia["text"] ), trivia["source_user"]["nick"]) )
@@ -1042,9 +1042,9 @@ class CSFDParser():
 	def parserPremiere(self):
 		LogCSFD.WriteToFile('[CSFD] parserPremiere - zacatek\n')
 		text = ''
-		
+
 		movie_info = self.json_data["info"]
-		
+
 		if "releases" in movie_info:
 			release_types = [
 				( 'cinema', _("V kinech:") ),
@@ -1053,7 +1053,7 @@ class CSFDParser():
 				( 'tv', _("V televizi:") ),
 				( 'internet', _("Na internetu:") ),
 			]
-			
+
 			for release_type in release_types:
 				if release_type[0] in movie_info["releases"]:
 					text += release_type[1] + "\n"
@@ -1064,7 +1064,7 @@ class CSFDParser():
 						country = CheckValidValue( release["country"] )
 						distributor = CheckValidValue( release["distributor"] )
 						text += country + ' \t' + release_date + "   " + distributor + '\n'
-					
+
 					text += '\n'
 
 		LogCSFD.WriteToFile('[CSFD] parserPremiere - konec\n')
@@ -1092,28 +1092,28 @@ class CSFDParser():
 		LogCSFD.WriteToFile('[CSFD] parserVideoDetail - zacatek\n')
 
 		searchresults = None
-		
+
 		if json_data == None:
 			json_data = self.json_data
-		
+
 		if len( json_data["videos"] ) > 0:
 			searchresults = []
-			
+
 			quality = ( '1440', '1080', '720', '480', '360' )
 			try:
 				# update max available quality based on settings
 				quality = quality[quality.index(video_resolution):]
 			except:
 				pass
-			
+
 			for video in json_data["videos"]:
-				
+
 				video_url = None
 				for q in quality:
 					if q in video["video"]:
 						video_url= video["video"][q]
 						break
-				
+
 				if video_url == None:
 					continue
 
@@ -1126,12 +1126,12 @@ class CSFDParser():
 					videotitulkyurlSK = video["subtitles"][u"slovenské"]
 				except:
 					videotitulkyurlSK = ''
-					
+
 				videoDescr = video["description"]
 				videoPoster = video["preview_image"]["url"]
-				
+
 				videoPoster = self.getUrlByImageResolution(videoPoster, image_resolution)
-					
+
 				searchresults.append( (video_url, videotitulkyurlCZ, videotitulkyurlSK, videoDescr, videoPoster) )
 
 		LogCSFD.WriteToFile('[CSFD] parserVideoDetail - konec\n')
@@ -1145,7 +1145,7 @@ class CSFDParser():
 		else:
 			num_rating = None # number 0-100
 			ss_rating = '' # star rating string in format '60%   * * *'
-		
+
 		LogCSFD.WriteToFile('[CSFD] parserOwnRating - konec\n')
 		return (ss_rating, num_rating)
 
@@ -1153,7 +1153,7 @@ class CSFDParser():
 		LogCSFD.WriteToFile('[CSFD] parserDateOwnRating - zacatek\n')
 		if "rating" in self.json_data["info"] and self.json_data["info"]["rating"]:
 			ss_date_rating = self.json_data["info"]["rating"]["inserted_datetime"][:-15]
-			
+
 			# convert 2022-01-04 21:55 -> 04.01.2022 21:55
 			ss_date_rating = ss_date_rating[8:10] + '.' + ss_date_rating[5:7] + '.' + ss_date_rating[0:4] + ' ' + ss_date_rating[11:]
 		else:
@@ -1179,7 +1179,7 @@ class CSFDParser():
 	def parserFunctionExists(self):
 		LogCSFD.WriteToFile('[CSFD] parserFunctionExists - zacatek\n')
 		searchresults = []
-		
+
 		if int(self.json_data["info"]["summary"]["comment_count"]) == 0:
 			LogCSFD.WriteToFile('[CSFD] parserFunctionExists - komentare - NE\n')
 			searchresults.append('komentare')
@@ -1187,63 +1187,63 @@ class CSFDParser():
 		if int(self.json_data["info"]["summary"]["trivia_count"]) == 0:
 			LogCSFD.WriteToFile('[CSFD] parserFunctionExists - zajimavosti - NE\n')
 			searchresults.append('zajimavosti')
-		
+
 		LogCSFD.WriteToFile('[CSFD] parserFunctionExists - oceneni - NE\n')
 		searchresults.append('oceneni')
 
 		LogCSFD.WriteToFile('[CSFD] parserFunctionExists - ext.recenze - NE\n')
 		searchresults.append('ext.recenze')
-		
+
 		if int(self.json_data["info"]["summary"]["photo_count"]) == 0:
 			LogCSFD.WriteToFile('[CSFD] parserFunctionExists - galerie - NE\n')
 			searchresults.append('galerie')
-			
+
 		if int(self.json_data["info"]["summary"]["video_count"]) == 0:
 			LogCSFD.WriteToFile('[CSFD] parserFunctionExists - video - NE\n')
 			searchresults.append('video')
-			
+
 		LogCSFD.WriteToFile('[CSFD] parserFunctionExists - diskuze - NE\n')
 		searchresults.append('diskuze')
 
 		if self.parserRatingNumber() is None:
 			LogCSFD.WriteToFile('[CSFD] parserFunctionExists - hodnoceni - NE\n')
 			searchresults.append('hodnoceni')
-		
+
 		if self.parserUserFansNumber() is None:
 			LogCSFD.WriteToFile('[CSFD] parserFunctionExists - fanousci - NE\n')
 			searchresults.append('fanousci')
-			
+
 		if self.json_data["info"]["releases"] == False:
 			LogCSFD.WriteToFile('[CSFD] parserFunctionExists - premiery - NE\n')
 			searchresults.append('premiery')
-		
+
 		if self.parserPostersNumber() is None and self.parserMainPosterUrl() is None:
 			LogCSFD.WriteToFile('[CSFD] parserFunctionExists - postery - NE\n')
 			searchresults.append('postery')
-			
+
 		if self.parserRatingAllowed() == False:
 			LogCSFD.WriteToFile('[CSFD] parserFunctionExists - ownrating - NE\n')
 			searchresults.append('ownrating')
-			
+
 		if int(self.json_data["info"]["summary"]["related_films_count"]) == 0:
 			LogCSFD.WriteToFile('[CSFD] parserFunctionExists - souvisejici - NE\n')
 			searchresults.append('souvisejici')
-			
+
 		if int(self.json_data["info"]["summary"]["similar_films_count"]) == 0:
 			LogCSFD.WriteToFile('[CSFD] parserFunctionExists - podobne - NE\n')
 			searchresults.append('podobne')
 
-		if 'has_no_seasons' not in self.json_data["info"] or self.json_data["info"]["has_no_seasons"] == True:		
+		if 'has_no_seasons' not in self.json_data["info"] or self.json_data["info"]["has_no_seasons"] == True:
 			LogCSFD.WriteToFile('[CSFD] parserFunctionExists - serie - NE\n')
 			searchresults.append('serie')
-			
+
 		if self.json_data["info"]["type_id"] != 10 and self.json_data["info"]["type_id"] != 12:
 			LogCSFD.WriteToFile('[CSFD] parserFunctionExists - epizody - NE\n')
 			searchresults.append('epizody')
-			
+
 		LogCSFD.WriteToFile('[CSFD] parserFunctionExists - konec\n')
 		return searchresults
-	
+
 	def parserListOfTVMovies(self, json_data=None, deleteDuplicity=False):
 		LogCSFD.WriteToFile('[CSFD] parserListOfTVMovies - zacatek\n')
 		searchresults = []
@@ -1253,7 +1253,7 @@ class CSFDParser():
 
 		for station in json_data["stations"]:
 			LogCSFD.WriteToFile('[CSFD] parserListOfTVMovies - parsing %s\n' % station['name'])
-			
+
 			for schedule in station['schedule']:
 				movie = schedule['film']
 				if movie['id'] != None:
@@ -1275,14 +1275,14 @@ class CSFDParser():
 		LogCSFD.WriteToFile('[CSFD] resetValues - zacatek\n')
 		self.json_data = {}
 		LogCSFD.WriteToFile('[CSFD] resetValues - konec\n')
-		
+
 	def setJson(self, data):
 		self.json_data = data
-		
+
 	def testJson(self):
 		if "http_error" in self.json_data or "internal_error" in self.json_data:
 			return False
-		
+
 		return True
 
 
