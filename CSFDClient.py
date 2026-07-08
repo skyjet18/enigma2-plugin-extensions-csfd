@@ -130,12 +130,18 @@ def _timeout():
 		return 20
 
 
+NON_BMP_RE = re.compile(u"[^\U00000000-\U0000218f\U00002c00-\U0000d7ff\U0000f900-\U0000ffff]", flags=re.UNICODE)
+SPACE_NORMALIZE_RE = re.compile(r'\s+', flags=re.UNICODE)
+
+def clean_str(s):
+	return SPACE_NORMALIZE_RE.sub(u' ', NON_BMP_RE.sub(u"", s).replace('\n', ' ')).strip() if s else s
+
 def _strip_tags(text):
 	if not text:
 		return ''
 	text = re.sub(r'<[^>]+>', '', text)
 	text = _unescape(text)
-	return text.strip()
+	return clean_str(text).strip()
 
 
 def _norm_img(url, size='w420'):
