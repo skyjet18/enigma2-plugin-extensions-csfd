@@ -1,5 +1,5 @@
-18.00
-enigma2-plugin-extensions-csfd_18.00-20230919_all.ipk
+19.10
+enigma2-plugin-extensions-csfd_19.10-20260708_all.ipk
 Hlavné zmeny:
 18.00:
 - pridanie podpory pre WQHD skiny (thx durinov)
