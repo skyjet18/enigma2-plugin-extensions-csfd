@@ -598,9 +598,9 @@ class CSFDClient:
 	# --------------------------------------------------------------------------
 	# KOMENTARE
 	# --------------------------------------------------------------------------
-	def get_movie_comments(self, movie_id, offset=0, limit=10):
+	def get_movie_comments(self, movie_id, page=1):
 		fid = self._film_id(movie_id)
-		html_text = self._get_html('/film/%s-film/recenze/' % fid)
+		html_text = self._get_html('/film/%s-film/recenze/%s' % (fid, '?page=%d' % page if page > 1 else ''))
 		if html_text is None:
 			return {'comments': []}
 		comments = []
@@ -739,7 +739,7 @@ class CSFDClient:
 				return self.get_movie_videos(uri[14:], (page - 1) * 20, 20)
 
 			elif uri.startswith('#movie_comments#'):
-				return self.get_movie_comments(uri[16:], (page - 1) * 10, 10)
+				return self.get_movie_comments(uri[16:], page)
 
 			elif uri.startswith('#movie_trivia#'):
 				return self.get_movie_trivia(uri[14:], (page - 1) * 10, 10)
