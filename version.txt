@@ -1,5 +1,7 @@
-19.10
-enigma2-plugin-extensions-csfd_19.10-20260708_all.ipk
+19.20
+enigma2-plugin-extensions-csfd_19.20-20260807_all.ipk
 Hlavné zmeny:
-18.00:
-- pridanie podpory pre WQHD skiny (thx durinov)
+19.20
+- oprava stránkovania u komentárov
+19.10
+- oprava po vypnutí pôvodného API na strane CSFD (thx MichalHecko)
