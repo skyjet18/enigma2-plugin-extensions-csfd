@@ -1,6 +1,10 @@
 HISTORIE  ZMĚN  V  PLUGINU  CSFD (autor: skyjet)
 $$$A¯
 $$$B_
+Verze 19.20  -  07.08.2026
+$$$A¯
+- oprava stránkovania u komentárov
+$$$B_
 Verze 19.10  -  08.07.2026
 $$$A¯
 - oprava po vypnutí pôvodného API na strane CSFD (thx MichalHecko)
