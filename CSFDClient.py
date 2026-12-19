@@ -23,10 +23,10 @@ except Exception:
 	try:
 		from HTMLParser import HTMLParser as _HP
 		_hp = _HP()
-		def _unescape(s):
+		def unescape(s):
 			return _hp.unescape(s)
 	except Exception:
-		def _unescape(s):
+		def unescape(s):
 			return s
 
 try:
@@ -138,7 +138,7 @@ def _strip_tags(text):
 	if not text:
 		return ''
 	text = re.sub(r'<[^>]+>', '', text)
-	text = _unescape(text)
+	text = unescape(text)
 	return clean_str(text).strip()
 
 
