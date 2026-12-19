@@ -1,5 +1,5 @@
-19.20
-enigma2-plugin-extensions-csfd_19.20-20260807_all.ipk
+19.30
+enigma2-plugin-extensions-csfd_19.30-20261219_all.ipk
 Hlavné zmeny:
 19.20
 - oprava stránkovania u komentárov
