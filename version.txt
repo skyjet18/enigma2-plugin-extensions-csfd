@@ -1,7 +1,5 @@
-19.30
-enigma2-plugin-extensions-csfd_19.30-20261219_all.ipk
+19.31
+enigma2-plugin-extensions-csfd_19.31-20261219_all.ipk
 Hlavné zmeny:
-19.20
-- oprava stránkovania u komentárov
-19.10
-- oprava po vypnutí pôvodného API na strane CSFD (thx MichalHecko)
+19.31
+- oprava behu pre staré verzie knižnice html
