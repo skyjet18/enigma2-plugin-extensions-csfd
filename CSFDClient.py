@@ -18,9 +18,7 @@ import hashlib
 import traceback
 
 try:
-	import html as _htmlmod
-	def _unescape(s):
-		return _htmlmod.unescape(s)
+	from html import unescape
 except Exception:
 	try:
 		from HTMLParser import HTMLParser as _HP
