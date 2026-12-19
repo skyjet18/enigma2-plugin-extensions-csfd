@@ -10,7 +10,7 @@ from .CSFDLog import LogCSFD
 from .CSFDSettings1 import CSFDGlobalVar
 import gettext, locale
 
-CSFDVersion='19.30'
+CSFDVersion='19.31'
 CSFDVersionData='19.12.2026'
 
 config.misc.CSFD = ConfigSubsection()
